@@ -209,3 +209,227 @@
   inp.addEventListener('blur',function(){setTimeout(update,150)});
   new MutationObserver(update).observe(info,{childList:true,characterData:true,subtree:true});
 })();
+
+// Sprint A v7 «γρήγορη εύρεση στον δρόμο» (overlay, appended to pwa.js).
+// Quick chips + recents/favorites + font/sun/night + synonym rescue +
+// article-number jump. Reuses existing search (input event), history key
+// kok-search-history-v1, favorites kok_favorites, dark kok-dark-v25,
+// font --font-scale/kok_font_scale. No new storage except kok-q7-* prefs.
+// Sprint A CSS lives in this file and is injected as <style id=kokQ7Css>
+// at init (index.html and css/mobile.css stay at v6 bytes).
+(function(){
+  var inp=document.getElementById('searchInput');
+  var section=document.getElementById('searchSection');
+  if(!inp||!section||document.getElementById('kokQuick7'))return;
+  function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ').trim()}
+
+  // Sprint A CSS is injected here (not inlined into index.html / not in
+  // css/mobile.css) so v7 needs no index.html change: the 5.38MB index
+  // stays byte-identical to v6 and the patch stays small enough to push.
+  if(!document.getElementById('kokQ7Css')){
+    var q7style=document.createElement('style');q7style.id='kokQ7Css';
+    q7style.textContent=`/* ---- v7 Sprint A: quick-find panel (phones) + sun contrast ---- */
+#kokQuick7{display:none}
+#kokQ7Note,#kokQ7Art{display:none}
+@media (max-width:720px){
+  #kokQuick7{display:block;margin:8px;padding:10px;border-radius:14px;
+    background:var(--surface,#fff);border:1px solid var(--border-color,#cbd5e1);
+    box-shadow:0 2px 10px rgba(15,23,42,.10)}
+  body.dark-mode #kokQuick7{background:#111827;border-color:#334155;color:#f1f5f9}
+  .kok-q7-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:8px}
+  .kok-q7-head strong{font-size:15px}
+  .kok-q7-tools{display:flex;gap:6px}
+  .kok-q7-tools button{min-width:44px;min-height:44px;padding:4px 8px;border-radius:10px;
+    border:1px solid var(--border-color,#cbd5e1);background:transparent;color:inherit;
+    font-size:13px;font-weight:700}
+  .kok-q7-tools button[aria-pressed="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
+  .kok-q7-tools button:disabled{opacity:.4}
+  .kok-q7-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+  .kok-q7-chip{min-height:52px;padding:6px 2px;border-radius:12px;border:1px solid #99f6e4;
+    background:#f0fdfa;color:#134e4a;font-size:14.5px;font-weight:800;overflow-wrap:break-word}
+  body.dark-mode .kok-q7-chip{background:#042f2e;color:#5eead4;border-color:#115e59}
+  .kok-q7-chip:active{background:#0f766e;color:#fff}
+  .kok-q7-recents{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .kok-q7-recent{min-height:44px;padding:4px 12px;border-radius:999px;
+    border:1px solid var(--border-color,#cbd5e1);background:transparent;color:inherit;
+    font-size:13.5px;font-weight:600;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kok-q7-fav{border-color:#f59e0b;color:#b45309;font-weight:800}
+  body.dark-mode .kok-q7-fav{color:#fbbf24}
+  #kokQ7Note{position:fixed;left:calc(10px + var(--kok-sal));bottom:calc(138px + var(--kok-sab));
+    z-index:2147483002;background:#0f294a;color:#fff;font:700 13.5px system-ui,-apple-system,sans-serif;
+    padding:9px 14px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.4)}
+  #kokQ7Note.kok-show{display:block}
+  #kokQ7Art{position:fixed;right:calc(10px + var(--kok-sar));bottom:calc(138px + var(--kok-sab));
+    z-index:2147483002;background:#b45309;color:#fff;border:0;min-height:48px;
+    font:800 14px system-ui,-apple-system,sans-serif;padding:10px 16px;border-radius:999px;
+    box-shadow:0 4px 14px rgba(15,23,42,.4)}
+  #kokQ7Art.kok-show{display:block}
+  .entry-row.kok-art7{outline:3px solid #f59e0b!important;outline-offset:-3px}
+}
+/* sun: maximum-contrast light for outdoor glare (all widths, opt-in) */
+body.kok-sun7{background:#fff!important;color:#000!important}
+body.kok-sun7 .col-desc{background:#fff!important;color:#000!important}
+body.kok-sun7 .entry-row{background:#fff!important;border-bottom:2px solid #000!important}
+body.kok-sun7 .col-art,body.kok-sun7 .col-fine,body.kok-sun7 .col-pen{color:#000!important;font-weight:800}
+body.kok-sun7 #searchSection{background:#fff!important}
+body.kok-sun7 .categories-bar{background:#fff!important;border-top:2px solid #000!important}
+body.kok-sun7 #kokQuick7{background:#fff!important;border:2px solid #000!important;color:#000!important}
+body.kok-sun7 .kok-q7-chip{background:#fff!important;color:#000!important;border:2px solid #000!important}
+body.kok-sun7 .kok-q7-tools button,body.kok-sun7 .kok-q7-recent{border:2px solid #000!important;color:#000!important}
+`;
+    document.head.appendChild(q7style);
+  }
+
+  var panel=document.createElement('section');
+  panel.id='kokQuick7';panel.setAttribute('aria-label','Συχνές παραβάσεις και γρήγορες ρυθμίσεις');
+  panel.innerHTML=
+    '<div class="kok-q7-head"><strong>Συχνές παραβάσεις</strong>'+
+    '<span class="kok-q7-tools">'+
+    '<button type="button" id="kokQ7FontMinus" aria-label="Μικρότερα γράμματα">Α−</button>'+
+    '<button type="button" id="kokQ7FontPlus" aria-label="Μεγαλύτερα γράμματα">Α+</button>'+
+    '<button type="button" id="kokQ7Sun" aria-pressed="false">☀ Ήλιος</button>'+
+    '<button type="button" id="kokQ7Night" aria-pressed="false">☾ Νύχτα</button>'+
+    '</span></div>'+
+    '<div class="kok-q7-grid" id="kokQ7Grid"></div>'+
+    '<div class="kok-q7-recents" id="kokQ7Recents"></div>';
+  section.parentNode.insertBefore(panel,section.nextSibling);
+
+  function runSearch(q){
+    inp.value=q;
+    inp.dispatchEvent(new Event('input',{bubbles:true}));
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+  }
+  var CHIPS=[['Κράνος','κράνος'],['Ζώνη','ζώνη'],['Κινητό','κινητό'],['Αλκοόλ','αλκοόλ'],
+             ['Ταχύτητα','ταχύτητα'],['Κόκκινο','κόκκινο'],['Στάθμευση','στάθμευση'],['Δίπλωμα','δίπλωμα']];
+  var grid=document.getElementById('kokQ7Grid');
+  CHIPS.forEach(function(c){
+    var b=document.createElement('button');b.type='button';b.className='kok-q7-chip';
+    b.textContent=c[0];b.dataset.q=c[1];
+    b.addEventListener('click',function(){runSearch(c[1])});
+    grid.appendChild(b);
+  });
+
+  // Recents (existing history) + favorites shortcut
+  var recBox=document.getElementById('kokQ7Recents');
+  function renderRecents(){
+    recBox.innerHTML='';
+    var fav=document.createElement('button');fav.type='button';fav.className='kok-q7-recent kok-q7-fav';
+    fav.textContent='★ Αγαπημένα';
+    fav.addEventListener('click',function(){
+      var f=document.getElementById('favChipBtn');if(f)f.click();
+    });
+    recBox.appendChild(fav);
+    var hist=[];try{hist=JSON.parse(ls('kok-search-history-v1')||'[]')}catch(e){}
+    if(Array.isArray(hist))hist.filter(function(x){return typeof x==='string'&&x.trim()}).slice(0,4).forEach(function(q){
+      var b=document.createElement('button');b.type='button';b.className='kok-q7-recent';
+      b.textContent='↺ '+q;b.title=q;
+      b.addEventListener('click',function(){runSearch(q)});
+      recBox.appendChild(b);
+    });
+  }
+  renderRecents();
+  inp.addEventListener('blur',function(){setTimeout(renderRecents,400)});
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)renderRecents()});
+
+  // Font size: steps over existing --font-scale, persisted (app resets to
+  // 100% each launch by design, so re-apply our saved value after boot).
+  var LEVELS=[0.9,1,1.1,1.2,1.3];
+  function fontIdx(){
+    var v=parseFloat(ls('kok-q7-font')||'1');if(!isFinite(v))v=1;
+    var best=1;LEVELS.forEach(function(x,i){if(Math.abs(x-v)<Math.abs(LEVELS[best]-v))best=i});
+    return best;
+  }
+  function applyFont(i){
+    i=Math.max(0,Math.min(LEVELS.length-1,i));
+    document.documentElement.style.setProperty('--font-scale',String(LEVELS[i]));
+    ls('kok-q7-font',String(LEVELS[i]));ls('kok_font_scale',String(LEVELS[i]));
+    document.getElementById('kokQ7FontMinus').disabled=i===0;
+    document.getElementById('kokQ7FontPlus').disabled=i===LEVELS.length-1;
+  }
+  applyFont(fontIdx());
+  document.getElementById('kokQ7FontMinus').addEventListener('click',function(){applyFont(fontIdx()-1)});
+  document.getElementById('kokQ7FontPlus').addEventListener('click',function(){applyFont(fontIdx()+1)});
+
+  // Sun (high-contrast light) / Night (existing dark mode)
+  var sunBtn=document.getElementById('kokQ7Sun'),nightBtn=document.getElementById('kokQ7Night');
+  function syncModes(){
+    sunBtn.setAttribute('aria-pressed',document.body.classList.contains('kok-sun7')?'true':'false');
+    nightBtn.setAttribute('aria-pressed',document.body.classList.contains('dark-mode')?'true':'false');
+  }
+  function setDark(on){
+    document.documentElement.classList.toggle('kok-dark80',on);
+    document.body.classList.toggle('dark-mode',on);
+    document.documentElement.style.colorScheme=on?'dark':'light';
+    ls('kok-dark-v25',on?'1':'0');
+  }
+  function setSun(on){
+    document.body.classList.toggle('kok-sun7',on);
+    ls('kok-q7-sun',on?'1':'0');
+    if(on)setDark(false);
+    syncModes();
+  }
+  if(ls('kok-q7-sun')==='1')setSun(true);else syncModes();
+  sunBtn.addEventListener('click',function(){setSun(!document.body.classList.contains('kok-sun7'))});
+  nightBtn.addEventListener('click',function(){
+    var on=!document.body.classList.contains('dark-mode');
+    if(on&&document.body.classList.contains('kok-sun7'))setSun(false);
+    setDark(on);syncModes();
+  });
+
+  // Synonym rescue: exact whole-query slang that existing smart search
+  // misses or floods (verified: μεθυσμένος 0, στοπ 367, κάμερα ταχύτητας 0).
+  // Transforms only after a typing pause, with a visible note.
+  var SYN={'μεθυσμενοσ':'αλκοόλ','μεθυσμενη':'αλκοόλ','μεθυσμενο':'αλκοόλ','μεθυσμενοι':'αλκοόλ',
+           'στοπ':'STOP','καμερα ταχυτητασ':'ταχύτητα','κοντρεσ':'επικίνδυνη οδήγηση'};
+  var note=document.createElement('div');note.id='kokQ7Note';note.setAttribute('aria-live','polite');
+  document.body.appendChild(note);
+  var synTimer=null;
+  inp.addEventListener('input',function(){
+    clearTimeout(synTimer);
+    var q=inp.value.trim(),target=SYN[norm(q)];
+    if(!target)return;
+    synTimer=setTimeout(function(){
+      if(inp.value.trim()!==q)return;
+      note.textContent=q+' → '+target;note.classList.add('kok-show');
+      setTimeout(function(){note.classList.remove('kok-show')},2600);
+      runSearch(target);
+    },700);
+  });
+
+  // Article-number search: pure number or «άρθρο N» jumps to rows whose
+  // article column starts with N, with a cycling pill.
+  var artPill=document.createElement('button');artPill.type='button';artPill.id='kokQ7Art';
+  document.body.appendChild(artPill);
+  var artRows=[],artIdx=0,artTimer=null,artNum=null;
+  function clearArt(){
+    artRows.forEach(function(r){r.classList.remove('kok-art7')});
+    artRows=[];artNum=null;artPill.classList.remove('kok-show');
+  }
+  function showArt(i){
+    if(!artRows.length)return;
+    artIdx=((i%artRows.length)+artRows.length)%artRows.length;
+    artRows.forEach(function(r,j){r.classList.toggle('kok-art7',j===artIdx)});
+    artPill.textContent='Άρθρο '+artNum+' · '+(artIdx+1)+'/'+artRows.length+' καταχωρήσεις ›';
+    artPill.classList.add('kok-show');
+    artRows[artIdx].scrollIntoView({block:'start',behavior:'instant'});
+  }
+  artPill.addEventListener('click',function(){showArt(artIdx+1)});
+  inp.addEventListener('input',function(){
+    clearTimeout(artTimer);
+    var m=norm(inp.value).match(/^(?:αρθρο\s*)?(\d{1,3})$/);
+    if(!m){clearArt();return}
+    var n=m[1];
+    artTimer=setTimeout(function(){
+      if(norm(inp.value).replace(/^αρθρο\s*/,'')!==n)return;
+      var re=new RegExp('^'+n+'(§|\\s|$)');
+      var all=[].slice.call(document.querySelectorAll('.entry-row'));
+      var inActive=all.filter(function(r){return r.closest('.data-section.active-section')});
+      function match(rows){return rows.filter(function(r){
+        var a=r.querySelector('.col-art');return a&&re.test(a.textContent.trim())})}
+      artRows=match(inActive);if(!artRows.length)artRows=match(all);
+      artNum=n;
+      if(artRows.length)showArt(0);else clearArt();
+    },1000);
+  });
+})();
