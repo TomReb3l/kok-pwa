@@ -66,7 +66,7 @@
           }).then(function(){
             return caches.match(a.url).then(function(hit){
               if(hit)return;
-              return caches.open('kok-runtime-'+m.cacheVersion).then(function(c){return c.add(a.url)});
+              return caches.open('kok-runtime').then(function(c){return c.add(a.url)});
             });
           }).then(function(){bytes+=a.bytes}).catch(function(){failed.push(a.url)}).then(function(){
             done++;
@@ -82,7 +82,6 @@
         });
         if(total===0){btn.disabled=false;refresh();return}
         st.textContent='Λήψη offline: 0/'+total+' αρχεία…';
-        next(0);
       });
     }).catch(function(){btn.disabled=false;st.textContent='✗ Αδυναμία λήψης manifest.'});
   });
