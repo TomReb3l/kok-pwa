@@ -1,0 +1,25 @@
+
+
+body .book-table-container :is(.ref-line,.ref-text,span.index-ref,.page-ref-link,.index-page-link) {
+ background: #438bb8 !important;
+ color: #fff !important;
+ border-color: #438bb8 !important;
+ border-radius: 5px;
+ font-weight: 800;
+ padding: 3px 6px;
+ box-decoration-break: clone;
+ -webkit-box-decoration-break: clone;
+}
+body .book-table-container :is(.ref-line,.ref-text,span.index-ref) :is(span,strong,b,a,button):not(.search-hl) {
+ color: #fff !important;
+ background: transparent !important;
+ border-color: currentColor !important;
+}
+body .book-table-container :is(.page-ref-link,.index-page-link):hover,
+body .book-table-container :is(.page-ref-link,.index-page-link):focus-visible {
+ background: #32769f !important;
+ color: #fff !important;
+}
+body .book-table-container :is(.ref-line,.ref-text,span.index-ref) mark.search-hl {
+ color: var(--hl-fg) !important; background: var(--hl-bg) !important;
+}

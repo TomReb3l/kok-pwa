@@ -1,0 +1,12 @@
+
+
+@media (max-width:720px) {
+  body .data-section .col-desc > .sub-clause:has(> .num-badge) {
+    border-top:0!important;
+    padding-top:0!important;
+    margin-top:2px!important;
+  }
+  body .data-section .col-desc > .sub-clause:has(> .num-badge):not(.sub-clause ~ .sub-clause) {
+    margin-top:0!important;
+  }
+}

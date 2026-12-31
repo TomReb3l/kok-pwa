@@ -1,0 +1,44 @@
+
+#kokMenuBtn {flex:0 0 auto;min-width:32px;height:29px;padding:3px 8px;border-radius:8px;font-size:15px;line-height:1;}
+#kokMenuBtn.filter-on {background:#0f294a;color:white;border-color:#0f294a;}
+#resultPosition {font-family:inherit;color:var(--text-dark);background:transparent;border:1px solid transparent;cursor:pointer;border-radius:6px;min-height:27px;padding:0 3px;white-space:nowrap;}
+#resultPosition:not(:disabled) {border-color:var(--border-color);background:var(--surface-alt);}
+#resultPosition:disabled {cursor:default;}
+#kokBackBtn {position:fixed;left:12px;bottom:18px;z-index:1101;border:1px solid #fff4;border-radius:999px;background:#0f294a;color:white;box-shadow:0 4px 13px #0003;padding:10px 13px;font:700 12px system-ui;cursor:pointer;}
+#kokToolsDialog {position:fixed;inset:0;margin:auto;padding:0;width:min(94vw,560px);max-width:94vw;max-height:min(83vh,680px);border:1px solid #b8c5d3;border-radius:14px;background:#fff;color:#0f172a;box-shadow:0 16px 52px #0004;overflow:auto;overscroll-behavior:contain;}
+#kokToolsDialog::backdrop {background:#0f172a90;}
+#kokToolsDialog .kok-dialog-head {position:sticky;top:0;background:#0f294a;color:#fff;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:11px 14px;gap:8px;}
+#kokToolsDialog .kok-dialog-head h2 {font-size:15px;margin:0;font-weight:800;}
+#kokToolsDialog .kok-dialog-close {border:1px solid #ffffff66;background:#ffffff16;color:white;border-radius:7px;min-width:34px;min-height:34px;font-size:20px;cursor:pointer;}
+#kokToolsDialog .kok-panel {padding:12px 14px;}
+#kokToolsDialog .kok-label {font-size:12px;font-weight:800;color:#475569;margin:12px 0 6px;}
+#kokToolsDialog .kok-label:first-child {margin-top:0;}
+#kokToolsDialog .kok-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;}
+#kokToolsDialog .kok-action {min-height:42px;border:1px solid #cbd5e1;border-radius:8px;background:#f8fafc;color:#0f294a;font:700 13px system-ui;padding:7px 10px;text-align:left;cursor:pointer;overflow-wrap:anywhere;}
+#kokToolsDialog .kok-action:disabled {opacity:.45;cursor:default;}
+#kokToolsDialog .kok-action.selected {background:#0f294a;border-color:#0f294a;color:#fff;}
+#kokToolsDialog .kok-note {font-size:12px;color:#475569;margin-top:8px;line-height:1.45;}
+#kokToolsDialog .kok-result {display:block;width:100%;text-align:left;background:#fff;border:0;border-bottom:1px solid #cbd5e1;padding:10px 2px;cursor:pointer;color:#0f172a;font:600 13px system-ui;}
+#kokToolsDialog .kok-result small {display:block;color:#164e63;font-size:11px;font-weight:800;margin-bottom:3px;}
+#kokToolsDialog .kok-result.current {background:#e0f2fe;}
+#kokToolsDialog .kok-result:hover {background:#f1f5f9;}
+#kokToolsDialog .kok-action:focus-visible,#kokToolsDialog .kok-result:focus-visible,#kokMenuBtn:focus-visible,#resultPosition:focus-visible {outline:2px solid #0284c7;outline-offset:2px;}
+body.kok-compact .data-section .col-desc:not(.kok-ref-only) {padding-top:6px!important;padding-bottom:6px!important;}
+body.kok-compact .data-section :is(.col-art,.col-fine,.col-pen) {padding-top:5px!important;padding-bottom:5px!important;}
+body.kok-compact .data-section .book-table-container {margin-bottom:10px!important;}
+body.kok-compact .data-section .sub-clause {margin-top:3px!important;padding-top:3px!important;}
+body.kok-compact .data-section .book-note {margin-top:4px!important;padding-top:4px!important;padding-bottom:4px!important;}
+@media(max-width:720px) {
+ #filterChips #kokMenuBtn {min-width:27px;height:27px!important;padding:0 3px!important;font-size:15px!important;}
+ #filterChips #resultPosition {min-width:32px;padding:0 2px!important;}
+ #filterChips .result-nav button:not(#resultPosition) {min-width:25px;}
+ #filterChips #favChipBtn {white-space:nowrap;font-size:clamp(8px,2.35vw,11px);}
+ #kokBackBtn {left:8px;bottom:calc(18px + env(safe-area-inset-bottom,0px));padding:9px 10px;}
+}
+@media(max-width:360px) {
+ #filterChips .page-jump-select {width:52px!important;}
+ #filterChips .result-nav {gap:2px!important;}
+ #filterChips .result-nav button:not(#resultPosition) {min-width:22px!important;padding:0 2px!important;}
+ #filterChips #resultPosition {font-size:10px!important;min-width:29px;}
+ #filterChips #scopeBtn {max-width:18%;}
+}

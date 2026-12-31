@@ -1,0 +1,39 @@
+
+html body :is(#cat1Section,#cat2Section) :is(.col-desc,.col-pen,.col-fine,.col-art),
+html body :is(#cat1Section,#cat2Section) :is(.col-desc,.col-pen,.col-fine,.col-art) :is(span,strong,b,div,p,small,em):not(.num-badge,.row-actions,.row-actions *){
+ font-family:Arial,"Noto Sans",sans-serif!important;font-kerning:normal;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc>.sub-clause{
+ --indent141:28px;line-height:1.36!important;border-top:none!important;border-bottom:none!important;box-shadow:none!important;
+ padding-block:0!important;margin-block:3px!important;min-height:0!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc>.sub-clause:has(>.num-badge:first-child){
+ padding-left:var(--indent141)!important;min-height:21px!important;text-indent:0!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc>.sub-clause>.num-badge:first-child+ :is(div.body141,span){
+ display:inline!important;margin:0!important;padding:0!important;line-height:inherit!important;text-indent:0!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc>.sub-clause>.num-badge:first-child{
+ float:left!important;position:static!important;box-sizing:border-box;max-width:calc(var(--indent141) - 3px);
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.lead141{
+ margin-right:clamp(0px,calc((100% - var(--short141))*1000),calc(82px + var(--safe141,0px)))!important;
+}
+@media(max-width:900px){html body :is(#cat1Section,#cat2Section) .col-desc.has-actions{--safe141:var(--safe140,28px)}}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>:is(.clause-divider,hr)[hidden]{display:none!important}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.entry-heading{margin-top:0!important;margin-bottom:4px!important;border-bottom:none!important}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.entry-heading+.sub-clause{margin-top:4px!important}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.row-actions,html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.kok-pen-rail69{margin-top:0!important}
+html body :is(#cat1Section,#cat2Section) .book-table-container :is(.col-fine,.col-pen,.col-pen *,.col-fine *){
+ word-break:normal!important;overflow-wrap:normal!important;hyphens:none!important;white-space:normal!important;line-height:1.3!important;
+}
+html body :is(#cat1Section,#cat2Section) .book-table-container :is(.col-pen,.col-fine):not(.prices119){font-size:13px!important;font-weight:700!important}
+html body :is(#cat1Section,#cat2Section) .book-table-container :is(.col-pen,.col-fine) :is(.part141,.rate141){
+ display:block!important;width:100%;text-align:center;box-sizing:border-box;line-height:1.32!important;
+}
+html body .data-section .part141+.part141,html body .data-section .gapTop141{margin-top:6px!important}
+html body .data-section .gap141{margin-bottom:6px!important}
+html body .data-section .rate141+.rate141{margin-top:5px!important;border-top:1px solid #78a99f!important;padding-top:5px!important}
+html body .data-section .col-pen :is(.part141.pts141),html body .data-section .onlyPts141{white-space:nowrap!important}
+html body .data-section .col-pen .part141.pts141{color:inherit}
+@media(max-width:380px){html body :is(#cat1Section,#cat2Section) .book-table-container :is(.col-pen,.col-fine):not(.prices119){font-size:12px!important;padding-inline:2px!important}}

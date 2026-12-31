@@ -1,0 +1,11 @@
+
+#kokLoading{display:none}
+html.kok-booting body > .container{opacity:0!important;pointer-events:none!important}
+html.kok-booting body > :not(.container):not(#kokLoading):not(script):not(style){visibility:hidden!important}
+html.kok-booting #kokLoading{display:flex!important;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:var(--surface,#fff);color:var(--text-dark,#172d44);font:700 15px/1.5 system-ui,sans-serif}
+#kokLoading strong{font-size:23px}
+#kokPdfToggle:disabled{opacity:.55}
+@media(min-width:901px){
+  body :is(#cat1Section,#cat2Section) :is(.col-art,.col-fine,.col-pen){min-width:0;overflow-wrap:anywhere}
+  body :is(#cat1Section,#cat2Section) .col-art{padding-inline:3px!important;}
+}

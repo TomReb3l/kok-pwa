@@ -1,0 +1,30 @@
+
+.kok-index .entry-row {
+    display: block !important;
+    border-bottom: 1px dotted #859577;
+}
+.kok-index .col-desc {
+    display: block;
+    padding: 9px;
+    line-height: 1.4;
+    text-align: left;
+}
+.kok-index .index-title {
+    color: #c83d42;
+    font-weight: 800;
+}
+.kok-index .index-ref {
+    color: #304d80;
+    font-weight: 800;
+}
+.kok-index .col-art {
+    display: none !important;
+}
+.kok-index .index-note {
+    text-align: center;
+    font-weight: 800;
+    padding: 10px;
+}
+.kok-index .entry-row.hidden {
+    display: none !important;
+}

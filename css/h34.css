@@ -1,0 +1,17 @@
+
+
+body #cat1Section .kok-ref-only-row:not(.hidden):has(+ .kok-ref-only-row:not(.hidden)),
+body #cat2Section .kok-ref-only-row:not(.hidden):has(+ .kok-ref-only-row:not(.hidden)),
+body .data-section .book-table-container .kok-ref-only-row:not(.hidden):has(+ .kok-ref-only-row:not(.hidden)) {
+    border-bottom:0!important;
+}
+body .data-section .kok-ref-only-row:not(.hidden):has(+ .kok-ref-only-row:not(.hidden)) > .kok-ref-only {
+    padding-bottom:0!important;
+    border-bottom:0!important;
+}
+body .data-section .kok-ref-only-row:not(.hidden) + .kok-ref-only-row:not(.hidden) > .kok-ref-only {
+    padding-top:0!important;
+    border-top:0!important;
+}
+body .data-section .kok-ref-only-row:not(.hidden):has(+ .kok-ref-only-row:not(.hidden)) > :is(.col-letter,.col-art,.col-fine,.col-pen) {padding-bottom:0!important;border-bottom:0!important;}
+body .data-section .kok-ref-only-row:not(.hidden) + .kok-ref-only-row:not(.hidden) > :is(.col-letter,.col-art,.col-fine,.col-pen) {padding-top:0!important;border-top:0!important;}

@@ -1,0 +1,25 @@
+
+#kokToolsDialog .kok-grid > button.kok-action{
+ font:700 clamp(13px,3.55vw,14px)/1.21 system-ui,sans-serif!important;
+ letter-spacing:normal;white-space:normal;min-width:0;height:auto!important;
+ padding:7px clamp(6px,2.1vw,10px)!important;
+}
+#kokToolsDialog #kokSmartBtn .kok-smart-label{
+ font:inherit!important;letter-spacing:inherit!important;white-space:normal!important;text-align:left!important
+}
+#kokToolsDialog #kokToggleSuggestions87{white-space:pre-line!important;overflow-wrap:normal;word-break:normal}
+#kokToolsDialog .kok-grid > button.kok-toggle89{padding-inline:clamp(5px,1.6vw,9px)!important}
+#searchSection #filterChips #kokNotesBtn{
+ font:700 13px/1.12 system-ui,sans-serif!important;letter-spacing:-.02em!important;
+ text-align:center;white-space:nowrap!important
+}
+@media(max-width:720px){
+ #searchSection #filterChips #kokNotesBtn{
+  padding-inline:1px!important;font-size:clamp(8px,2.66vw,13px)!important
+ }
+ @supports (width:1cqi){
+  #searchSection #filterChips #kokNotesBtn{container-type:inline-size}
+  #searchSection #filterChips #kokNotesBtn>span{font-size:min(16.8cqi,13px)!important}
+  #searchSection #filterChips #kokPdfToggle>span{font-size:min(27cqi,2.98vw,13px)!important}
+ }
+}

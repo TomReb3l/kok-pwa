@@ -1,0 +1,12 @@
+
+html .active-section .book-table-container.searchable-block{
+ content-visibility:visible!important;contain-intrinsic-block-size:none!important;
+}
+#kokCurrentPage77{display:inline-block;min-inline-size:3ch;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums;overflow-anchor:none;}
+
+body:not(.kok-pdf-mode) #cat1Section .searchable-block[data-origin="48"]>.entry-row.ep97{
+ transition:none!important;
+}
+body:not(.kok-pdf-mode) #cat1Section .searchable-block[data-origin="48"]>.entry-row.ep97 .row-actions{
+ -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+}

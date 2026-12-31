@@ -1,0 +1,22 @@
+html body .data-section .help119{display:block;clear:both;margin:6px 0 3px;text-align:left;font-size:var(--small117);line-height:1.4;color:#154964}
+html body .data-section .help119>summary{display:flex!important;align-items:center;gap:10px;width:fit-content;max-width:100%;min-height:34px;padding:6px 10px;box-sizing:border-box;cursor:pointer;font:700 13px/1.35 Arial,sans-serif;list-style:none;background:#e6f4ff;color:#154964;border:1px solid #6fa7cc;border-radius:6px;user-select:none}
+.help119>summary::-webkit-details-marker{display:none}
+.help119>summary::after{content:'';width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 2px 3px 0}
+.help119[open]>summary::after{transform:rotate(225deg);margin:3px 2px 0 0}
+.help119>.body119{margin-top:5px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+html body .data-section .help119 .body119>*{box-sizing:border-box!important;margin:0!important;max-width:100%!important;width:100%!important;line-height:1.45!important;text-align:left!important;padding:7px 9px!important}
+html body #cat1Section .col-fine.prices119{overflow-wrap:anywhere;white-space:normal!important;text-align:center;padding:5px 3px!important}
+html body #cat1Section .prices119 .rate119{width:100%;display:block!important;line-height:1.35!important;font-size:13px!important;font-weight:700}
+html body #cat1Section .prices119 .rate119+.rate119{margin-top:5px;border-top:1px solid #7dafa5;padding-top:5px}
+html body #cat1Section .prices119 .rate119 span{display:block!important;font-size:12px!important;font-weight:600;line-height:1.3!important;white-space:normal!important}
+html body #cat1Section .prices119 .rate119 strong{display:block!important;font-weight:800;font-size:13px!important;line-height:1.4!important}
+html body .data-section .fold109.cr111{--line109:#bd3939!important;--ink109:#922121!important;--fill109:#fff0ee!important}
+html body .data-section :is(.fold109.cr111>summary,.fold109.cr111>.short111,.explain112){background:#fff0ee!important;color:#902323!important;border-color:#bf4545!important}
+html body .data-section button.fine112,html body .data-section button.fine112.text112{color:#ab1f26!important}
+html body .data-section :is(.cr111,.explain112) .foot113{color:#125d41!important;background:#e4f6ed!important;padding:6px!important}
+html.kok-dark80 body .data-section :is(.fold109.cr111>summary,.fold109.cr111>.short111,.explain112){background:#431f26!important;color:#ffd9d9!important;border-color:#ea8989!important}
+html.kok-dark80 body .data-section button.fine112{color:#ffb1b1!important}
+html.kok-dark80 body .help119>summary{background:#173449!important;color:#d9eeff!important}
+html body .data-section .col-pen.pen-has-value .crime119{color:#ab1f26!important;font-weight:800!important}
+html.kok-dark80 body .data-section .crime119{color:#ffb1b1!important}
+html.kok-dark80{--crime119:#ffb1b1}

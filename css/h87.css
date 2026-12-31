@@ -1,0 +1,21 @@
+body{--small117:max(13px,.94em)}
+html body :is(#cat1Section,#cat2Section) .col-desc :is(.mini-note,.book-note,.note104,.note107,.note96,.short111,.explain112,.foot113,.svg-caption,.pay113,.pdf113,.jump111,.bt107,.fold109>summary,.sum111,.short111 small,.note107 small){
+ font-size:var(--small117)!important;line-height:1.42!important;letter-spacing:normal!important;word-spacing:normal!important;white-space:normal!important;height:auto!important;overflow-wrap:anywhere!important
+}
+html body :is(#cat1Section,#cat2Section) .col-desc :is(.book-note,.note107,.short111,.explain112,.foot113,.pay113,.note104) :is(strong,b,span,i,em,small,p,div):not(.links114){
+ font-size:inherit!important;line-height:inherit!important;letter-spacing:normal!important
+}
+html body .data-section .p113 button.pay113{padding:7px 10px!important;text-align:left!important;font-weight:500!important;box-sizing:border-box!important;max-width:100%!important;margin:5px 0 2px!important}
+html body .data-section .p113 button.pay113 strong{display:block!important;font-weight:700!important;margin-bottom:3px}
+html body .data-section :is(.short111,.explain112) p{margin:7px 0}
+html body #cat1Section .pack111.traffic117 details.fold109>summary{min-height:44px!important;display:flex!important;align-items:center!important;padding:5px 7px!important;gap:6px!important}
+html body #cat1Section .pack111.traffic117.count112-2 summary{min-height:48px!important}
+html body #cat1Section .pack111.traffic117 summary:after{flex-shrink:0}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions .kok-pen-visuals69.duo117{width:min(100%,290px)!important;max-width:100%!important;float:right!important;clear:right!important;display:block!important;margin:4px 0 5px 8px!important}
+html body :is(#cat1Section,#cat2Section) .col-desc .duo117 .inline-visual.pair117{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;width:100%!important;max-width:100%!important;align-items:start!important}
+html body :is(#cat1Section,#cat2Section) .col-desc .duo117 .pair117 .inline-visual-item{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;display:block!important}
+html body :is(#cat1Section,#cat2Section) .col-desc .duo117 .pair117 svg{max-width:100%!important;max-height:96px!important;margin:auto!important}
+@media(max-width:680px){html body :is(#cat1Section,#cat2Section) .col-desc.has-actions .kok-pen-visuals69.duo117{float:none!important;clear:both!important;margin:5px auto!important}}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions > .duo117.kok-pen-visuals69{float:none!important;clear:both!important;margin:6px auto!important;width:min(100%,310px)!important}
+html body :is(#cat1Section,#cat2Section) .duo117.kok-pen-visuals69 .svg-caption{word-break:normal!important;overflow-wrap:normal!important;width:100%!important;max-width:100%!important}
+html body #cat1Section.data-section .entry-row.row-meta-empty.redundant113{display:none!important}

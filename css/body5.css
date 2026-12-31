@@ -1,0 +1,9 @@
+
+body.only60v130 .park60v130 .col-fine::after{content:"60 € μόνο για στάθμευση"!important;display:block!important;font:700 .95em/1.3 system-ui;background:#15583c;color:white;border-radius:4px;padding:3px;margin:2px auto;white-space:normal}
+html body .data-section{touch-action:pan-x pan-y pinch-zoom!important}
+html body .active-section .book-table-container.searchable-block{
+ content-visibility:auto!important;contain-intrinsic-block-size:auto var(--h124,1250px)!important;
+}
+html body #searchSection button,html body #panel107 button,.kok-page-option75{touch-action:manipulation}
+.sheet123{contain:strict}
+@media print{html body .active-section .book-table-container.searchable-block{content-visibility:visible!important}}

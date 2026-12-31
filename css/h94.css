@@ -1,0 +1,45 @@
+
+html body :is(#cat1Section,#cat2Section,#cat4Section):is(#cat1Section,#cat2Section,#cat4Section) .col-desc.has-actions{
+ padding-right:6px!important;padding-top:4px!important;display:flow-root!important;
+}
+html body :is(#cat1Section,#cat2Section,#cat4Section):is(#cat1Section,#cat2Section,#cat4Section) .col-desc.has-actions > .row-actions{
+ float:right!important;position:relative!important;inset:auto!important;margin:0 0 3px 6px!important;width:max-content!important;
+}
+html body .data-section.data-section .col-desc.has-actions .row-actions{
+ padding:0!important;gap:3px!important;align-self:flex-end!important;box-shadow:none!important;background:transparent!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.kok-pen-rail69>.row-actions{
+ margin:0 0 4px auto!important;position:static!important;padding:0!important;align-self:flex-end!important;width:max-content!important
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.kok-pen-rail69{margin:0 0 4px 7px!important;padding:0!important;float:right!important}
+html body #cat3Section#cat3Section .sign-card .col-desc>.row-actions{padding:0!important;margin:0 0 5px auto!important;align-self:flex-end!important}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.sub-clause{
+ display:block!important;box-sizing:border-box!important;width:auto!important;clear:left!important;min-width:0!important;overflow-wrap:anywhere!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.sub-clause:has(>.num-badge:first-child){
+ padding-left:28px!important;min-height:22px;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.sub-clause>.num-badge:first-child{
+ float:left!important;margin:0 0 0 -28px!important;position:static!important;
+}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.sub-clause>.num-badge:first-child+span{display:inline!important;margin:0!important;padding:0!important}
+html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.entry-heading{width:auto!important;display:flow-root!important;clear:none!important}
+html body .data-section:is(#cat1Section,#cat2Section,#cat4Section) .row-meta-empty .col-desc.has-actions .row-actions,
+html body #cat4Section .col-desc.has-actions .row-actions{
+ padding-right:var(--safe140,0px)!important;
+}
+@media(max-width:900px){
+ html body :is(#cat1Section,#cat2Section,#cat4Section) .col-desc.has-actions .row-actions{padding-right:var(--safe140,27px)!important}
+}
+@media(max-width:600px){
+ html body #cat3Section#cat3Section .sign-page>.sign-card:is(:nth-child(2n of .sign-card:not(.hidden)),:nth-child(1 of .sign-card:not(.hidden)):nth-last-child(1 of .sign-card:not(.hidden))) .col-desc>.row-actions{padding-right:var(--safe140,26px)!important}
+}
+@media(min-width:601px){
+ html body #cat3Section#cat3Section .sign-page>.sign-card .col-desc>.row-actions{padding-right:var(--safe140,26px)!important}
+}
+@media(max-width:900px){
+ html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.kok-pen-rail69{min-width:104px!important}
+ html body :is(#cat1Section,#cat2Section) .col-desc.has-actions>.kok-pen-rail69>.row-actions{
+  padding-right:var(--safe140,27px)!important;box-sizing:border-box!important;min-width:102px!important
+ }
+}

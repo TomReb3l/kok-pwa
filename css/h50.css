@@ -1,0 +1,11 @@
+
+#kokSuggest29{max-height:min(44vh,360px);overflow-y:auto!important;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#6988a3 transparent;}
+#kokSuggest29::-webkit-scrollbar{display:block!important;width:8px!important}#kokSuggest29::-webkit-scrollbar-thumb{background:#6988a3;border-radius:8px}
+#kokSuggest29 button{touch-action:pan-y;white-space:normal;}
+body.dark-mode .data-section :is(.col-art,.col-letter,.entry-heading,.kok-group-fav):not(mark){color:#b9dcff!important;}
+body.dark-mode .data-section :is(.col-art,.col-letter,.entry-heading) :is(span,b,strong,a):not(mark):not(.search-hl){color:inherit!important;}
+body.dark-mode .data-section .entry-heading:has(.search-hl){color:#b9dcff!important;}
+body.dark-mode .data-section .entry-heading[style*="background"],body.dark-mode .data-section .entry-heading[style*="background"] :is(span,b,strong):not(mark){color:#172033!important;}
+body.dark-mode .data-section :is(.col-pen,.col-fine) [style*="color: red"],body.dark-mode .data-section :is(.col-pen,.col-fine) [style*="color:#c"],body.dark-mode .data-section :is(.col-pen,.col-fine) [style*="color: #c"]{color:#ffb5b5!important;}
+body.dark-mode .data-section .kok-group-fav.fav-active{color:#fff!important;background:#2d638d!important}
+@media(pointer:fine){html,body{scrollbar-width:none!important}html::-webkit-scrollbar,body::-webkit-scrollbar{display:none!important}body .data-section{margin-right:16px!important}}

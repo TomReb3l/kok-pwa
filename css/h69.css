@@ -1,0 +1,8 @@
+
+#kokSearchForm #kokSuggest29[hidden]{display:none!important}
+#kokSearchForm #kokSuggest29:not([hidden]){display:block!important;z-index:5000!important;overflow-y:auto!important;max-height:min(40vh,340px)!important}
+#kokToolsDialog .kok-toggle89{gap:4px;min-width:0;width:100%;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between}
+#kokToolsDialog .kok-toggle89:after{content:'';flex:none;width:26px;height:16px;border:1px solid currentColor;border-radius:20px;background:radial-gradient(circle at 7px 50%,currentColor 5px,transparent 5.5px)}
+#kokToolsDialog .kok-toggle89[aria-pressed=true]:after{background:radial-gradient(circle at 19px 50%,currentColor 5px,transparent 5.5px)}
+#kokToolsDialog .kok-font-bars{height:38px}
+@media(pointer:coarse){}

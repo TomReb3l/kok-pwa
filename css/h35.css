@@ -1,0 +1,3 @@
+
+html.kok-edge-dragging {scroll-behavior:auto!important;overflow-anchor:none;}
+#edgeScrollThumb,#edgeScrollLetter {transition:none!important;will-change:transform;}
