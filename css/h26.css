@@ -1,0 +1,15 @@
+
+#cat3Section .sign-page {display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:stretch;}
+#cat3Section .sign-page > .page-indicator,#cat3Section .sign-page > .sign-title {grid-column:1/-1;}
+#cat3Section .sign-page > .sign-card {display:block!important;min-width:0;border:1px solid var(--border-color,#aaa);border-radius:8px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm);height:100%;}
+#cat3Section .sign-page > .sign-card.hidden,#cat3Section .sign-page.hidden {display:none!important;}
+#cat3Section .sign-card > .col-desc {display:flex!important;flex-direction:column;align-items:center;justify-content:flex-start;gap:6px;padding:10px 10px 12px!important;text-align:center;min-width:0;min-height:100%;}
+#cat3Section .sign-card img {display:block;width:auto!important;max-width:100%!important;height:auto!important;max-height:175px!important;margin:0 auto 4px;background:white;object-fit:contain;object-position:center;flex:0 0 auto;}
+#cat3Section .sign-card .entry-heading {font-weight:800;line-height:1.15;color:var(--primary);font-size:14px;}
+body.dark-mode #cat3Section .sign-card .entry-heading {color:#7dd3fc;}
+#cat3Section .sign-card .sign-caption {font-weight:500;line-height:1.35;overflow-wrap:anywhere;font-size:13px;flex:1 1 auto;display:block;width:100%;}
+#cat3Section .sign-title {background:#245943;color:white;text-align:center;font-weight:bold;padding:6px;border-radius:6px;}
+#cat3Section .sign-page[data-origin="259"],#cat3Section .sign-page[data-origin="260"],#cat3Section .sign-page[data-origin="261"],#cat3Section .sign-page[data-origin="262"],#cat3Section .sign-page[data-origin="263"],#cat3Section .sign-page[data-origin="264"],#cat3Section .sign-page[data-origin="265"],#cat3Section .sign-page[data-origin="266"],#cat3Section .sign-page[data-origin="267"],#cat3Section .sign-page[data-origin="268"],#cat3Section .sign-page[data-origin="269"],#cat3Section .sign-page[data-origin="270"],#cat3Section .sign-page[data-origin="271"],#cat3Section .sign-page[data-origin="272"],#cat3Section .sign-page[data-origin="273"],#cat3Section .sign-page[data-origin="274"],#cat3Section .sign-page[data-origin="275"],#cat3Section .sign-page[data-origin="276"],#cat3Section .sign-page[data-origin="277"] {grid-template-columns:repeat(auto-fit,minmax(210px,1fr));}
+@media(max-width:960px){#cat3Section .sign-page{grid-template-columns:repeat(3,minmax(0,1fr));}}
+@media(max-width:760px){#cat3Section .sign-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}#cat3Section .sign-card img{max-height:155px!important;}}
+@media(max-width:480px){#cat3Section .sign-page{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}#cat3Section .sign-card > .col-desc{padding:8px!important;}#cat3Section .sign-card img{max-height:135px!important;}}

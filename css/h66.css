@@ -1,0 +1,6 @@
+
+
+:is(button,.page-jump-link,.page-ref-link,.kok-download42){touch-action:manipulation;}
+:is(#searchSection button,.data-section button,#kokToolsDialog button,#kokPageDialog75 button,.kok-dialog42 button,.floating-top-btn){transition:none!important;}
+.data-section .row-actions .row-act-btn svg.kok-ui-icon83{display:inline-block!important;visibility:visible!important;opacity:1!important;flex-shrink:0;pointer-events:none;color:inherit;}
+@media(pointer:coarse){:is(#searchSection button,.data-section button,#kokToolsDialog button,#kokPageDialog75 button,.kok-dialog42 button):active:not(:disabled){filter:brightness(.91);}}

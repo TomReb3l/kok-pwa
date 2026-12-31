@@ -1,0 +1,7 @@
+
+@media (max-width:900px) and (pointer:coarse) {
+ body .data-section { margin-right:18px!important; }
+ body .data-section .row-actions { right:13px!important; }
+ body .data-section .col-desc.has-actions { padding-right:69px!important; }
+ body.kok-compact .data-section .col-desc.has-actions { padding-right:69px!important; }
+}

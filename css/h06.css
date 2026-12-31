@@ -1,0 +1,13 @@
+
+.search-box-wrap:has(#kokSmartBtn) .search-tools{grid-template-columns:repeat(4,minmax(0,1fr));}
+#kokSmartBtn{font-weight:850;white-space:nowrap;}
+#kokSmartBtn[aria-pressed="true"]{background:var(--primary,#0f294a)!important;color:#fff!important;border-color:var(--primary,#0f294a)!important;box-shadow:0 0 0 1px var(--primary,#0f294a);}
+@media(max-width:720px){
+ .search-box-wrap:has(#kokSmartBtn) .search-tools{grid-template-columns:31px 31px 30px 60px!important;gap:3px!important;}
+ .search-box-wrap:has(#kokSmartBtn) .search-input{padding-right:171px!important;}
+ #kokSmartBtn .tool-mobile{font-size:12px;font-weight:900;letter-spacing:-.4px;}
+}
+@media(max-width:360px){
+ .search-box-wrap:has(#kokSmartBtn) .search-tools{grid-template-columns:29px 29px 27px 54px!important;gap:2px!important;}
+ .search-box-wrap:has(#kokSmartBtn) .search-input{padding-right:155px!important;}
+}

@@ -1,0 +1,8 @@
+
+html body :is(#cat1Section,#cat2Section) .col-pen span.pen144{display:block!important;line-height:1.26!important;text-align:center;max-width:100%;margin:0!important;padding:0!important;overflow-wrap:normal!important}
+html body :is(#cat1Section,#cat2Section) .col-pen span.pen144+span.pen144:not(.days144){margin-top:5px!important}
+html body :is(#cat1Section,#cat2Section) .col-pen .pen144.days144{white-space:nowrap!important;letter-spacing:-.02em}
+html body #cat1Section .col-desc .helm144 img{display:block!important;clear:both;width:min(100%,112px)!important;height:auto!important;object-fit:contain;margin:4px auto 0;border-radius:6px}
+html body #cat1Section .col-desc>.helm144{float:right!important;clear:none!important;min-height:0!important}
+html body.kok-no-images #cat1Section .col-desc .helm144 img{display:none!important}
+@media(max-width:370px){html body #cat1Section .col-pen span.pen144.days144{font-size:11.5px!important}}

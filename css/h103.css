@@ -1,0 +1,12 @@
+
+html body :is(#cat1Section#cat1Section,#cat2Section#cat2Section) :is(.entry-heading,.group-context-heading,.entry-heading[style],.group-context-heading.visible){
+ background:#fde047!important;color:#17170e!important;font-weight:850!important;border-radius:4px!important}
+html body :is(#cat1Section#cat1Section,#cat2Section#cat2Section) .entry-heading :not(button,button *,svg,svg *){color:#17170e!important}
+html body .data-section button.title153,html body #cat1Section#cat1Section .title153{
+ background:#fde047!important;color:#101926!important;border:0!important;border-radius:5px!important;
+ max-width:100%!important;min-width:0!important;width:auto!important;display:inline!important;white-space:normal!important;
+ font:inherit!important;font-weight:850!important;text-transform:uppercase!important;text-align:left!important;cursor:pointer!important;
+ line-height:1.32!important;padding:1px 3px!important;overflow-wrap:break-word!important;touch-action:manipulation}
+html body .data-section button.title153::after{content:' ›';color:#104c73;font-weight:900;font-size:1.14em}
+html body .data-section button.title153:is(:hover,:focus-visible){outline:2px solid #146391!important;text-decoration:underline}
+html body .data-section button.title153.extra153,html body #cat1Section#cat1Section button.title153.extra153{display:block!important;width:fit-content!important;overflow:hidden!important;padding:3px 6px!important;margin-bottom:4px!important}

@@ -1,0 +1,27 @@
+
+
+body > .container {
+  padding-top: 0 !important;
+}
+body > .container > #searchSection {
+  box-sizing: border-box;
+  top: 0 !important;
+  margin-top: 0 !important;
+  border-top-left-radius: 0 !important;
+  border-top-right-radius: 0 !important;
+}
+
+@media screen and (min-width:901px) and (pointer:fine), screen and (min-width:901px) and (min-height:701px) {
+  :root{--content128:min(940px,calc(100% - 40px))}
+  body > .container > #searchSection{
+    width:100%!important;max-width:none!important;margin-inline:0!important;
+    padding-inline:calc((100% - var(--content128))/2 - 1px)!important
+  }
+  html body > .container > :is(#cat1Section,#cat2Section,#cat3Section,#cat4Section,#kokBulkFavorites66,#globalNoResults){
+    box-sizing:border-box;width:var(--content128)!important;max-width:none!important;margin-inline:auto!important
+  }
+  html body #panel107.hub111[open] #head107,
+  html body #panel107.hub111[open] #body107:not(.viewer107){
+    padding-inline:calc((100% - var(--content128))/2)!important
+  }
+}

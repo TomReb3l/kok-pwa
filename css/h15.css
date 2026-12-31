@@ -1,0 +1,10 @@
+
+#kokBulkFavorites66{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:2px 0 3px;padding:0 2px}
+#kokBulkFavorites66[hidden],#kokBulkFavorites66 button[hidden]{display:none!important}
+#kokBulkFavorites66 .kok-bulk-fav-btn66{height:auto!important;min-height:27px!important;padding:4px 10px!important;white-space:normal!important;text-align:center;line-height:1.2;font-size:12px!important;font-weight:700;max-width:100%}
+#kokBulkFavorites66 #kokAddImportant66:not(:disabled){background:#e5f4e9!important;color:#176139!important;border-color:#86bd98!important}
+#kokBulkFavorites66 #kokClearFavorites66:not(:disabled){background:#fff0ee!important;color:#9e2929!important;border-color:#e4a4a0!important}
+#kokBulkFavorites66 .kok-bulk-fav-btn66:disabled{opacity:.68;cursor:default}
+body.dark-mode #kokBulkFavorites66 #kokAddImportant66:not(:disabled){background:#183c2b!important;color:#b9f1ca!important;border-color:#38704d!important}
+body.dark-mode #kokBulkFavorites66 #kokClearFavorites66:not(:disabled){background:#49292c!important;color:#ffc8c3!important;border-color:#804447!important}
+@media(max-width:720px){#kokBulkFavorites66 .kok-bulk-fav-btn66{font-size:11px!important;min-height:25px!important;padding:3px 8px!important}}

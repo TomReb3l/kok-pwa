@@ -1,0 +1,3 @@
+
+@media(max-width:720px){.search-box-wrap:has(#kokSmartBtn) .search-tools{grid-template-columns:29px 56px 30px 53px!important;} #filterChips{flex-wrap:wrap!important;gap:3px!important;}}
+@media(max-width:360px){.search-box-wrap:has(#kokSmartBtn) .search-tools{grid-template-columns:26px 50px 27px 49px!important;}}

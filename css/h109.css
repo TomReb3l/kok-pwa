@@ -1,0 +1,1 @@
+dialog button,#searchSection button,#searchInput{touch-action:manipulation}dialog:not([open]){transition:none!important;animation:none!important}#kokToolsDialog .kok-guide81 li{margin-bottom:10px;line-height:1.4}

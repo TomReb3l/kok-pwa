@@ -1,0 +1,30 @@
+
+#searchSection #kokSearchForm{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;align-items:center!important;gap:4px!important;direction:ltr;}
+#searchSection #kokSearchForm #scopeBtn{grid-column:1;grid-row:1;order:0!important;min-width:42px;max-width:none;white-space:nowrap;}
+#searchSection #kokSearchForm .kok-search-field{grid-column:2;grid-row:1;min-width:0!important;max-width:100%;position:relative;}
+#searchSection #kokSearchForm #searchInput{width:100%!important;min-width:0!important;max-width:100%!important;padding:5px 5px 5px 30px!important;position:relative;z-index:0;pointer-events:auto!important;font-size:16px!important;}
+#searchSection #kokSearchForm #kokSearchSubmit{z-index:2;touch-action:manipulation;}
+#searchSection #kokSearchForm .search-tools{grid-column:3;grid-row:1;position:static!important;display:grid!important;transform:none!important;inset:auto!important;width:auto!important;grid-template-columns:repeat(4,auto);}
+#filterChips .result-nav :is(#prevResult,#nextResult)::after{content:none!important;display:none!important;}
+#filterChips .result-nav :is(#prevResult,#nextResult){display:flex!important;align-items:center;justify-content:center;}
+#kokPdfPageLayer{display:block;min-width:0;}
+html.kok-pinching,html.kok-pinching body,html.kok-pinching #cat1Section{scroll-behavior:auto!important;overflow-anchor:none!important;}
+html.kok-pinching #kokPdfPageLayer{will-change:transform;}
+@media(max-width:900px) and (pointer:coarse){}
+@media(max-width:900px){
+ #searchSection #kokSearchForm{gap:3px!important;}
+ #searchSection #kokSearchForm #scopeBtn{min-width:31px!important;max-width:44px!important;height:32px!important;padding:0 3px!important;font-size:11px!important;}
+ #searchSection #kokSearchForm #searchInput{padding:5px 3px 5px 24px!important;min-height:36px!important;}
+ #searchSection #kokSearchForm .search-tools{grid-template-columns:28px 52px 28px 46px!important;gap:2px!important;}
+ #searchSection #filterChips{display:grid!important;grid-template-columns:26px minmax(0,1.35fr) minmax(0,.92fr) minmax(0,.62fr) minmax(0,1.2fr) minmax(89px,1.85fr)!important;gap:2px!important;align-items:center!important;overflow:visible!important;}
+ #searchSection #filterChips > :is(button,.toolbar-left,.result-nav){min-width:0!important;width:100%!important;margin:0!important;}
+ #searchSection #filterChips #kokMenuBtn{min-width:0!important;padding:0!important;font-size:20px!important;line-height:1!important;}
+ #searchSection #kokMenuBtn .kok-menu-word,#searchSection #filterChips .kok-nav-word{display:none!important;}
+ #searchSection #filterChips .result-nav{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr)!important;gap:2px!important;}
+ #searchSection #filterChips .result-nav :is(#prevResult,#resultPosition,#nextResult){min-width:0!important;width:100%!important;max-width:none!important;height:32px!important;min-height:32px!important;padding:0!important;font-size:11px!important;white-space:nowrap!important;}
+ #searchSection #filterChips .result-nav :is(#prevResult,#nextResult){font-size:15px!important;}
+ #searchSection #filterChips > button,#searchSection #filterChips .page-jump-select{min-height:32px!important;height:32px!important;padding:0 1px!important;white-space:nowrap!important;}
+ #searchSection #filterChips .page-jump-select{width:100%!important;max-width:100%!important;}
+ #searchSection #filterChips #resultsInfo{display:none!important;}
+}
+@media(max-width:360px){#searchSection #kokSearchForm .search-tools{grid-template-columns:25px 48px 25px 42px!important;}}

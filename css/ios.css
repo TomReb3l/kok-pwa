@@ -1,0 +1,13 @@
+/* iOS Safari fixes (PWA build) */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html body input[type],html body input,html body select,html body textarea{font-size:16px!important}
+#searchSection #kokSearchForm #searchInput{font-size:16px!important}
+button,a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+html body input[type],html body select,html body textarea{min-height:44px}
+#kokOfflineBar{position:fixed;left:0;right:0;bottom:0;z-index:2147483000;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0f294a;color:#fff;font:14px system-ui,-apple-system,sans-serif;box-shadow:0 -2px 12px rgba(0,0,0,.25)}
+#kokOfflineBar button{min-height:44px;padding:8px 16px;border:0;border-radius:10px;background:#0f766e;color:#fff;font-size:15px;font-weight:600}
+#kokOfflineBar button:disabled{opacity:.55}
+#kokOfflineStatus{opacity:.92}
+body{padding-bottom:128px}
+dialog{max-width:100vw}
+#law106{width:min(100vw,880px);max-width:100vw}

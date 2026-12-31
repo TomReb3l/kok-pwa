@@ -1,0 +1,121 @@
+
+
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.has-actions.kok-many-visuals73.kok-desc-visual72 {
+  display:flow-root!important;
+  padding-right:8px!important;
+  min-width:0!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .row-actions {
+  position:relative!important;
+  float:right!important;
+  inset:auto!important;
+  width:max-content!important;
+  max-width:100%;
+  margin:0 0 3px 6px!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .entry-heading,
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .kok-heading-wrap72 {
+  display:flow-root!important;
+  width:auto!important;
+  max-width:100%!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .sub-clause {
+  display:block!important;
+  clear:left;
+  min-width:0!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .sub-clause > .num-badge {
+  float:left;
+  margin:2px 6px 2px 0!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .sub-clause:has(> .num-badge) {
+  min-height:20px;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-desc-visual72 > :is(.ref-line,.kok-unified-ref,.book-note) {
+  display:flow-root!important;
+  clear:none!important;
+  min-width:0!important;
+  max-width:100%;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 {
+  clear:both!important;
+  float:none!important;
+  display:flex!important;
+  flex-wrap:wrap!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  width:100%!important;
+  min-width:0!important;
+  max-width:100%!important;
+  gap:6px 8px!important;
+  margin:5px 0 1px!important;
+  padding:0!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 > .kok-gallery-item73 {
+  flex:0 0 calc((100% - 16px)/3)!important;
+  width:calc((100% - 16px)/3)!important;
+  max-width:calc((100% - 16px)/3)!important;
+  min-width:0!important;
+  text-align:center;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 > .kok-gallery-wide73 {
+  flex-basis:100%!important;
+  max-width:100%!important;
+  width:100%!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 .kok-gallery-item73 > * {
+  float:none!important;
+  position:static!important;
+  min-width:0!important;
+  max-width:100%!important;
+  margin:0 auto!important;
+  padding:0!important;
+  border:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 :is(svg,img) {
+  display:block!important;
+  max-width:100%!important;
+  max-height:150px!important;
+  height:auto!important;
+  margin:0 auto!important;
+  object-fit:contain;
+}
+:is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 .svg-caption {
+  display:block;
+  color:var(--text-dark)!important;
+  font-size:calc(10px * var(--font-scale))!important;
+  line-height:1.2!important;
+  white-space:normal!important;
+  overflow-wrap:anywhere!important;
+  margin:3px 0 0!important;
+}
+body:is(.kok-no-images,.hide-svgs) :is(#cat1Section,#cat2Section) .kok-gallery73 :is(svg,img),
+body:is(.kok-no-images,.hide-svgs) :is(#cat1Section,#cat2Section) .kok-gallery73 > .kok-gallery-item73:not([data-caption]),
+body:is(.kok-no-images,.hide-svgs) :is(#cat1Section,#cat2Section) .kok-gallery73:not(:has([data-caption])) {
+  display:none!important;
+}
+@media(max-width:900px) {
+  :is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .col-desc.kok-many-visuals73 > .row-actions {
+    margin-right:16px!important;
+  }
+  :is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 {
+    gap:6px 4px!important;
+  }
+  :is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 > .kok-gallery-item73 {
+    flex-basis:calc((100% - 8px)/3)!important;
+    width:calc((100% - 8px)/3)!important;
+    max-width:calc((100% - 8px)/3)!important;
+  }
+  :is(body:not(.kok-pdf-mode) #cat1Section,body #cat2Section) .kok-gallery73 > .kok-gallery-wide73 {
+    flex-basis:100%!important;
+    width:100%!important;
+    max-width:100%!important;
+  }
+}
