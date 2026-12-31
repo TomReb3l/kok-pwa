@@ -246,10 +246,23 @@
   .kok-q7-tools button[aria-pressed="true"]{background:#0f766e;color:#fff;border-color:#0f766e}
   .kok-q7-tools button:disabled{opacity:.4}
   .kok-q7-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-  .kok-q7-chip{min-height:52px;padding:6px 2px;border-radius:12px;border:1px solid #99f6e4;
-    background:#f0fdfa;color:#134e4a;font-size:14.5px;font-weight:800;overflow-wrap:break-word}
+  /* v10: whole chip word on one line («Στάθμευση» wrapped η on iPhone).
+     Fluid size tracks chip width (4-col grid); nowrap forbids wrap. */
+  .kok-q7-chip{min-height:52px;padding:6px 1px;border-radius:12px;border:1px solid #99f6e4;
+    background:#f0fdfa;color:#134e4a;font-size:clamp(10px,3.2vw,13.5px);font-weight:800;
+    letter-spacing:-.02em;white-space:nowrap;overflow:hidden}
   body.dark-mode .kok-q7-chip{background:#042f2e;color:#5eead4;border-color:#115e59}
   .kok-q7-chip:active{background:#0f766e;color:#fff}
+  /* v10 full-test fixes: clear/voice targets were 38x34px (<44);
+     A-/A+ changed --font-scale but mobile entry text stayed 15px. */
+  html body #searchSection #kokSearchForm .search-tools button#clearBtn,
+  html body #searchSection #kokSearchForm .search-tools button#voiceBtn{
+    width:44px!important;min-width:44px!important;max-width:44px!important;
+    height:44px!important;min-height:44px!important}
+  body .data-section .col-desc{font-size:calc(15px * var(--font-scale,1))!important;line-height:1.55}
+  body .data-section .entry-heading{font-size:calc(16px * var(--font-scale,1))!important}
+  body .data-section .col-art,body .data-section .col-fine,body .data-section .col-pen{font-size:calc(14px * var(--font-scale,1))!important}
+  body .data-section .row-actions button{min-width:44px!important;min-height:44px!important}
   .kok-q7-recents{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
   .kok-q7-recent{min-height:44px;padding:4px 12px;border-radius:999px;
     border:1px solid var(--border-color,#cbd5e1);background:transparent;color:inherit;
