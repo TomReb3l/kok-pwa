@@ -259,6 +259,21 @@
   html body #searchSection #kokSearchForm .search-tools button#voiceBtn{
     width:44px!important;min-width:44px!important;max-width:44px!important;
     height:44px!important;min-height:44px!important}
+  /* v11 pixel polish: engine grid columns (38/38/49px, 34/34/43 ≤360)
+     were narrower than the forced 44px buttons, so mic overlapped ✕
+     by 3-8px and an empty 49px column sat right of the mic. Flex with
+     a real 8px gap; mic lands flush at the form's right edge and the
+     search field reclaims the dead column. Magnifier submit sat 2px
+     from the input border (dark mode looked like it ate the frame):
+     inset 6px, no own background/border, wider input right padding. */
+  html body #searchSection #kokSearchForm .search-tools{
+    display:flex!important;gap:8px!important;width:auto!important;
+    grid-template-columns:none!important;flex:0 0 auto!important}
+  html body #searchSection #kokSearchForm #kokSearchSubmit{
+    right:6px!important;background:transparent!important;
+    border:0!important;box-shadow:none!important}
+  html body #searchSection #kokSearchForm .kok-search-field #searchInput{
+    padding-right:56px!important}
   body .data-section .col-desc{font-size:calc(15px * var(--font-scale,1))!important;line-height:1.55}
   body .data-section .entry-heading{font-size:calc(16px * var(--font-scale,1))!important}
   body .data-section .col-art,body .data-section .col-fine,body .data-section .col-pen{font-size:calc(14px * var(--font-scale,1))!important}
