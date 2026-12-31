@@ -440,7 +440,9 @@ body.kok-sun7 .kok-q7-tools button,body.kok-sun7 .kok-q7-recent{border:2px solid
 // + clear, article/synonym mirrored in), while the suggestion dropdown,
 // floating result widget, green count pill, quick panel, bottom tab bar
 // and floating helpers are hidden. Highlights become one subtle colour.
-// Scroll jumps happen on submit/tap/chip, not on every keystroke.
+// v9: live search is visible again — after a ~650ms typing pause the
+// list smoothly scrolls to the current result under the sticky header
+// (keyboard/focus kept); submit/tap/chip jumps unchanged.
 // CSS is injected here (<style id=kokQ8Css>) so index.html stays at v6
 // bytes and the patch pushes as small files only.
 (function(){
@@ -568,16 +570,17 @@ body.kok-sun7.kok-searching8 #kokResultsBar8{background:#000!important;color:#ff
     setTimeout(updateText,150);
   });
   document.getElementById('kokR8Clear').addEventListener('click',function(){
+    clearTimeout(liveTimer);
     inp.value='';
     inp.dispatchEvent(new Event('input',{bubbles:true}));
     inp.dispatchEvent(new Event('change',{bubbles:true}));
     syncState();inp.focus();
   });
 
-  // No scroll jumps while typing: suppress programmatic scrolls for a
-  // short window after each keystroke while the keyboard is up. Submit,
-  // result tap and chips (input not focused) scroll normally.
-  var lastInputAt=0,allowUntil=0;
+  // Engine scroll jumps while typing stay suppressed (they fought the
+  // keyboard in v7); instead v9 does ONE gentle jump after a typing
+  // pause. Submit, result tap and chips scroll normally.
+  var lastInputAt=0,allowUntil=0,liveTimer=null,manualScroll=false;
   var origScrollTo=window.scrollTo.bind(window);
   function typingGuard(){
     if(!mq.matches||!searching()||document.activeElement!==inp)return false;
@@ -595,14 +598,60 @@ body.kok-sun7.kok-searching8 #kokResultsBar8{background:#000!important;color:#ff
     if(typingGuard())return;
     return origIntoView.apply(this,arguments);
   };
+  function currentEl(){
+    return document.querySelector('.data-section.active-section .current-result')||
+           document.querySelector('.current-result');
+  }
   function jumpToCurrent(){
     allowUntil=Date.now()+1200;
     setTimeout(function(){
-      var cur=document.querySelector('.data-section.active-section .current-result')||
-              document.querySelector('.current-result');
+      var cur=currentEl();
       if(cur)cur.scrollIntoView({block:'start',behavior:'instant'});
     },320);
   }
+  // v9 live jump: ~650ms after the last keystroke, smooth-scroll the
+  // current result under the sticky header+bar. Focus/keyboard stay.
+  // A manual scroll (touch/wheel) since the last keystroke cancels it,
+  // and nothing re-jumps until the query changes again. Article-number
+  // queries keep their own jump (sprint-a, 1000ms).
+  function scheduleLiveJump(){
+    clearTimeout(liveTimer);
+    if(!mq.matches||!searching())return;
+    var q=inp.value;
+    liveTimer=setTimeout(function(){
+      if(!mq.matches||!searching()||document.activeElement!==inp)return;
+      if(inp.value!==q||manualScroll)return;
+      if(/^(?:αρθρο\s*)?\d{1,3}$/.test(q.trim().toLowerCase()
+          .normalize('NFD').replace(/[\u0300-\u036f]/g,'')))return;
+      var cur=currentEl();
+      if(!cur)return;
+      allowUntil=Date.now()+1600;
+      // smooth only when near: a smooth scroll over ~200k px of list
+      // never arrives; far jumps go instant (still one clean move)
+      var dist=Math.abs(cur.getBoundingClientRect().top-
+                        section.getBoundingClientRect().bottom);
+      cur.scrollIntoView({block:'start',behavior:dist<1600?'smooth':'instant'});
+      // engine apply can land late and move the current row: one
+      // corrective pass if it is not visible under the header
+      setTimeout(function(){
+        if(inp.value!==q||manualScroll||document.activeElement!==inp)return;
+        var c=currentEl();if(!c)return;
+        var r=c.getBoundingClientRect(),hb=section.getBoundingClientRect().bottom;
+        if(r.top<hb-8||r.top>innerHeight-80){
+          allowUntil=Date.now()+1200;
+          c.scrollIntoView({block:'start',
+            behavior:Math.abs(r.top-hb)<1600?'smooth':'instant'});
+        }
+      },550);
+    },650);
+  }
+  // manual scroll intent while searching: don't yank the list back
+  document.addEventListener('touchmove',function(){
+    if(searching()&&document.activeElement===inp)manualScroll=true;
+  },{passive:true});
+  document.addEventListener('wheel',function(){
+    if(searching()&&document.activeElement===inp)manualScroll=true;
+  },{passive:true});
   // Enter = done typing: close keyboard + jump to current result
   // (capture phase, before the engine's Enter=next-result handler)
   document.addEventListener('keydown',function(e){
@@ -622,7 +671,9 @@ body.kok-sun7.kok-searching8 #kokResultsBar8{background:#000!important;color:#ff
     if(e.target.closest('.entry-row,.sub-entry-row'))inp.blur();
   },true);
 
-  inp.addEventListener('input',function(){lastInputAt=Date.now();syncState()});
+  inp.addEventListener('input',function(){
+    lastInputAt=Date.now();manualScroll=false;syncState();scheduleLiveJump();
+  });
   inp.addEventListener('change',syncState);
   if(info)new MutationObserver(updateText).observe(info,{childList:true,characterData:true,subtree:true});
   // mirror article pill / synonym note / position into the bar by polling
