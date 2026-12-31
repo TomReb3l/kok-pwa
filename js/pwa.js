@@ -433,3 +433,200 @@ body.kok-sun7 .kok-q7-tools button,body.kok-sun7 .kok-q7-recent{border:2px solid
     },1000);
   });
 })();
+
+// Clean search v8 «καθαρή αναζήτηση για μέσο χρήστη» (overlay, appended
+// to pwa.js after Sprint A). Mobile search mode = one clear thing:
+// a single slim results bar inside the sticky header (count + prev/next
+// + clear, article/synonym mirrored in), while the suggestion dropdown,
+// floating result widget, green count pill, quick panel, bottom tab bar
+// and floating helpers are hidden. Highlights become one subtle colour.
+// Scroll jumps happen on submit/tap/chip, not on every keystroke.
+// CSS is injected here (<style id=kokQ8Css>) so index.html stays at v6
+// bytes and the patch pushes as small files only.
+(function(){
+  var inp=document.getElementById('searchInput');
+  var section=document.getElementById('searchSection');
+  var info=document.getElementById('resultsInfo');
+  if(!inp||!section||document.getElementById('kokResultsBar8'))return;
+  var mq=window.matchMedia('(max-width:720px)');
+  inp.setAttribute('autocorrect','off');
+
+  if(!document.getElementById('kokQ8Css')){
+    var st=document.createElement('style');st.id='kokQ8Css';
+    st.textContent=`/* ---- v8 clean search (phones) ---- */
+#kokResultsBar8{display:none}
+@media (max-width:720px){
+  /* one slim results bar, part of the sticky header (never floating) */
+  body.kok-searching8 #kokResultsBar8{display:flex;align-items:center;gap:6px;
+    margin-top:6px;min-height:48px;padding:2px 2px 2px 10px;border-radius:12px;
+    background:#0f294a;color:#fff;box-shadow:0 2px 8px rgba(15,23,42,.25)}
+  body.dark-mode.kok-searching8 #kokResultsBar8{background:#1e293b}
+  #kokResultsBar8 .kok-r8-txt{flex:1 1 auto;min-width:0;font:700 14.5px system-ui,-apple-system,sans-serif;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #kokResultsBar8 button{flex:0 0 auto;min-width:44px;min-height:44px;padding:4px 8px;
+    border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;
+    color:#fff;font:800 15px system-ui,-apple-system,sans-serif}
+  #kokResultsBar8 button:active{background:#0f766e}
+  #kokResultsBar8 #kokR8Art{display:none;background:#b45309;border-color:#b45309;
+    font-size:13px;white-space:nowrap}
+  #kokResultsBar8 #kokR8Art.kok-show{display:block}
+  #kokResultsBar8 .kok-r8-pos{flex:0 0 auto;font:700 13px system-ui,-apple-system,sans-serif;opacity:.85}
+  /* searching: hide every competing layer */
+  body.kok-searching8 #kokQuick7,
+  html body.kok-searching8 #searchSection #kokUtilRow,
+  html body.kok-searching8 #searchSection #filterChips,
+  html body.kok-searching8 #searchSection #alphabetBar,
+  html body.kok-searching8 #searchSection .categories-bar,
+  body.kok-searching8 #kokLiveCount,
+  body.kok-searching8 #kokMobileResults,
+  body.kok-searching8 #floatingTopBtn,
+  body.kok-searching8 #kokBackBtn,
+  body.kok-searching8 #kokOfflineBar,
+  body.kok-searching8 #kokQ7Art,
+  body.kok-searching8 #kokQ7Note{display:none!important}
+  /* suggestion dropdown duplicates the results list — gone on phones */
+  html body #searchSection #kokSearchForm #kokSuggest29:not([hidden]){display:none!important}
+  body.kok-searching8{padding-bottom:calc(24px + var(--kok-sab))!important}
+  body.kok-searching8 .page-indicator,body.kok-searching8 .entry-row,
+  body.kok-searching8 .searchable-block,body.kok-searching8 .sub-entry-row{
+    scroll-margin-top:calc(var(--kok-sat) + 176px)}
+  /* calm, single-colour highlights; no rainbow, no heavy yellow headers */
+  body.kok-searching8 mark.search-hl,body.kok-searching8 mark{
+    background:#fef3c7!important;color:inherit!important;padding:0 1px;border-radius:3px}
+  body.dark-mode.kok-searching8 mark.search-hl,body.dark-mode.kok-searching8 mark{
+    background:#92400e!important;color:#fff7ed!important}
+  body.kok-searching8 .pdf-key-highlight{background:transparent!important;color:inherit!important}
+  html body.kok-searching8 :is(#cat1Section#cat1Section#cat1Section,#cat2Section#cat2Section#cat2Section,
+    #cat3Section#cat3Section#cat3Section,#cat4Section#cat4Section#cat4Section,#cat5Section#cat5Section#cat5Section)
+    .col-desc :is(.entry-heading,.group-context-heading),
+  html body.kok-searching8 .entry-heading{background:#f1f5f9!important;
+    color:inherit!important;box-shadow:inset 3px 0 0 #0f766e!important}
+  html body.dark-mode.kok-searching8 :is(#cat1Section#cat1Section#cat1Section,#cat2Section#cat2Section#cat2Section,
+    #cat3Section#cat3Section#cat3Section,#cat4Section#cat4Section#cat4Section,#cat5Section#cat5Section#cat5Section)
+    .col-desc :is(.entry-heading,.group-context-heading),
+  html body.dark-mode.kok-searching8 .entry-heading{background:#1e293b!important;color:#f1f5f9!important}
+  body.kok-searching8 .current-result{outline:2px solid #0f766e!important;outline-offset:-2px}
+  /* readable result meta: article / fine / points band */
+  body.kok-searching8 .col-fine{font-weight:800}
+  body.kok-searching8 .entry-row{border-bottom:1px solid var(--border-color,#cbd5e1)}
+}
+body.kok-sun7.kok-searching8 #kokResultsBar8{background:#000!important;color:#fff!important}
+`;
+    document.head.appendChild(st);
+  }
+
+  var bar=document.createElement('div');
+  bar.id='kokResultsBar8';bar.setAttribute('aria-live','polite');
+  bar.innerHTML='<span class="kok-r8-txt" id="kokR8Txt"></span>'+
+    '<button type="button" id="kokR8Art"></button>'+
+    '<button type="button" id="kokR8Prev" aria-label="Προηγούμενο αποτέλεσμα">‹</button>'+
+    '<span class="kok-r8-pos" id="kokR8Pos"></span>'+
+    '<button type="button" id="kokR8Next" aria-label="Επόμενο αποτέλεσμα">›</button>'+
+    '<button type="button" id="kokR8Clear" aria-label="Καθαρισμός αναζήτησης">✕</button>';
+  section.appendChild(bar);
+  var txt=document.getElementById('kokR8Txt'),
+      pos=document.getElementById('kokR8Pos'),
+      artBtn=document.getElementById('kokR8Art');
+
+  function searching(){return inp.value.trim().length>0}
+  function syncState(){
+    document.body.classList.toggle('kok-searching8',searching());
+    updateText();
+  }
+  function updateText(){
+    var q=inp.value.trim();
+    if(!q){txt.textContent='';pos.textContent='';return}
+    var note=document.getElementById('kokQ7Note');
+    if(note&&note.classList.contains('kok-show')&&note.textContent){
+      txt.textContent=note.textContent;
+    }else{
+      var t=info?(info.textContent||''):'';
+      var m=t.match(/([\d.]+)\s*αποτελέσματα/);
+      if(m&&m[1]!=='0')txt.textContent=m[1]+' αποτελέσματα';
+      else if(m)txt.textContent='Κανένα αποτέλεσμα για «'+q+'»';
+      else txt.textContent='Αναζήτηση για «'+q+'»…';
+    }
+    var p=document.getElementById('kokMobileResultPosition');
+    pos.textContent=p?p.textContent.trim():'';
+    var art=document.getElementById('kokQ7Art');
+    if(art&&art.classList.contains('kok-show')){
+      artBtn.textContent=art.textContent;artBtn.classList.add('kok-show');
+    }else artBtn.classList.remove('kok-show');
+  }
+
+  // prev/next proxy the engine's own navigation (widget itself hidden)
+  document.getElementById('kokR8Prev').addEventListener('click',function(){
+    var b=document.getElementById('kokMobilePrev');if(b)b.click();
+    setTimeout(updateText,350);
+  });
+  document.getElementById('kokR8Next').addEventListener('click',function(){
+    var b=document.getElementById('kokMobileNext');if(b)b.click();
+    setTimeout(updateText,350);
+  });
+  artBtn.addEventListener('click',function(){
+    var a=document.getElementById('kokQ7Art');if(a)a.click();
+    setTimeout(updateText,150);
+  });
+  document.getElementById('kokR8Clear').addEventListener('click',function(){
+    inp.value='';
+    inp.dispatchEvent(new Event('input',{bubbles:true}));
+    inp.dispatchEvent(new Event('change',{bubbles:true}));
+    syncState();inp.focus();
+  });
+
+  // No scroll jumps while typing: suppress programmatic scrolls for a
+  // short window after each keystroke while the keyboard is up. Submit,
+  // result tap and chips (input not focused) scroll normally.
+  var lastInputAt=0,allowUntil=0;
+  var origScrollTo=window.scrollTo.bind(window);
+  function typingGuard(){
+    if(!mq.matches||!searching()||document.activeElement!==inp)return false;
+    if(Date.now()<=allowUntil)return false;
+    // article-number jump is intentional: let it scroll
+    if(/^(?:αρθρο\s*)?\d{1,3}$/.test(inp.value.trim().toLowerCase()
+        .normalize('NFD').replace(/[\u0300-\u036f]/g,'')))return false;
+    return true;
+  }
+  window.scrollTo=function(){if(!typingGuard())return origScrollTo.apply(null,arguments)};
+  var origScrollBy=window.scrollBy.bind(window);
+  window.scrollBy=function(){if(!typingGuard())return origScrollBy.apply(null,arguments)};
+  var origIntoView=Element.prototype.scrollIntoView;
+  Element.prototype.scrollIntoView=function(){
+    if(typingGuard())return;
+    return origIntoView.apply(this,arguments);
+  };
+  function jumpToCurrent(){
+    allowUntil=Date.now()+1200;
+    setTimeout(function(){
+      var cur=document.querySelector('.data-section.active-section .current-result')||
+              document.querySelector('.current-result');
+      if(cur)cur.scrollIntoView({block:'start',behavior:'instant'});
+    },320);
+  }
+  // Enter = done typing: close keyboard + jump to current result
+  // (capture phase, before the engine's Enter=next-result handler)
+  document.addEventListener('keydown',function(e){
+    if(!mq.matches||e.key!=='Enter'||document.activeElement!==inp||!searching())return;
+    e.preventDefault();e.stopPropagation();
+    inp.blur();jumpToCurrent();
+  },true);
+  var form=document.getElementById('kokSearchForm');
+  if(form)form.addEventListener('submit',function(){
+    if(!mq.matches)return;
+    inp.blur();jumpToCurrent();
+  });
+  // tapping a result closes the keyboard (buttons/links keep their job)
+  document.addEventListener('click',function(e){
+    if(!mq.matches||!searching())return;
+    if(e.target.closest('button,a,input,select,#searchSection'))return;
+    if(e.target.closest('.entry-row,.sub-entry-row'))inp.blur();
+  },true);
+
+  inp.addEventListener('input',function(){lastInputAt=Date.now();syncState()});
+  inp.addEventListener('change',syncState);
+  if(info)new MutationObserver(updateText).observe(info,{childList:true,characterData:true,subtree:true});
+  // mirror article pill / synonym note / position into the bar by polling
+  // (a body-wide MutationObserver froze the page during search apply)
+  setInterval(function(){if(searching())updateText()},600);
+  syncState();
+})();
