@@ -90,6 +90,15 @@
 // Mobile UX v2: compact header toggles + offline pill (≤720px behaviour via CSS)
 (function(){
   var cats=document.querySelector('.categories-bar');
+  // v5: utility row under the search box holds Εργαλεία/Α-Ω/Offline so the
+  // categories bar can be a clean 5-tab bottom bar on phones (CSS ≤720px).
+  var util=document.getElementById('kokUtilRow');
+  if(cats&&!util){
+    util=document.createElement('div');util.id='kokUtilRow';
+    var form=document.getElementById('kokSearchForm');
+    if(form&&form.parentNode)form.parentNode.insertBefore(util,form.nextSibling);
+    else cats.parentNode.insertBefore(util,cats);
+  }
   if(cats&&!document.getElementById('kokToolsToggle')){
     function mk(id,label,cls){
       var b=document.createElement('button');b.type='button';b.id=id;b.className='kok-mtoggle';
@@ -100,8 +109,8 @@
       });
       return b;
     }
-    cats.insertBefore(mk('kokAlphaToggle','Α-Ω','kok-alpha-open'),cats.firstChild);
-    cats.insertBefore(mk('kokToolsToggle','☰ Εργαλεία','kok-tools-open'),cats.firstChild);
+    util.appendChild(mk('kokToolsToggle','☰ Εργαλεία','kok-tools-open'));
+    util.appendChild(mk('kokAlphaToggle','Α-Ω','kok-alpha-open'));
   }
   // History button: into tools row on phones (search row was clipping), back on desktop
   var hist=document.getElementById('historyBtn'),chips=document.getElementById('filterChips'),
@@ -122,8 +131,8 @@
     var chip=document.createElement('button');chip.type='button';chip.id='kokOfflineChip';
     chip.className='kok-mtoggle kok-offline-chip';chip.textContent='Offline';
     chip.title='Κατάσταση offline αντιγράφου';
-    var cats2=document.querySelector('.categories-bar');
-    if(cats2)cats2.appendChild(chip);
+    var util2=document.getElementById('kokUtilRow')||document.querySelector('.categories-bar');
+    if(util2)util2.appendChild(chip);
     function dismissed(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
     function show(){bar.classList.remove('kok-offline-gone')}
     function hide(remember){bar.classList.add('kok-offline-gone');
