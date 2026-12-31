@@ -1,1 +1,0 @@
-window.kokAndroid29=false;

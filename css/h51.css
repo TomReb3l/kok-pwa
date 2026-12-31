@@ -1,6 +1,0 @@
-
-body.dark-mode .data-section .group-context-heading{color:#c6e4ff!important;background-color:#202e40!important;}
-body.dark-mode .data-section .group-context-heading .kok-group-fav{color:#c6e4ff!important;border-color:#7899b8!important;}
-body.dark-mode .data-section .group-context-heading .kok-group-fav.fav-active{color:#fff!important;background:#2d638d!important;}
-.kok-group-fav.fav-active::after{content:'Όλη η ενότητα (✓)'!important;}
-body.dark-mode .data-section .col-desc :is(span,b,strong,div)[style*="color:#006400"],body.dark-mode .data-section .col-desc :is(span,b,strong,div)[style*="color:green"],body.dark-mode .data-section .col-desc :is(span,b,strong,div)[style*="color: green"]{color:#92e7bb!important;}

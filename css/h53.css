@@ -1,8 +1,0 @@
-
-#searchSection #filterChips .toolbar-left{flex:0 0 auto!important;min-width:0!important;}
-#searchSection #filterChips #pageJumpSelect{width:82px!important;min-width:0!important;max-width:100%!important;padding:0 4px!important;text-overflow:ellipsis;}
-body .data-section .row-actions{gap:3px!important;padding:2px!important;right:5px!important;top:6px!important;border-radius:7px!important;box-shadow:none!important;backdrop-filter:none!important;}
-body .data-section .row-actions .row-act-btn{width:23px!important;height:23px!important;min-width:23px!important;min-height:23px!important;padding:0!important;border-radius:6px!important;font-size:15px!important;box-shadow:none!important;}
-body .data-section .row-actions .row-act-btn svg{width:14px!important;height:14px!important;}
-body .data-section .col-desc.has-actions,body.kok-compact .data-section .col-desc.has-actions{padding-right:86px!important;}
-@media(max-width:720px){#searchSection #filterChips{grid-template-columns:26px minmax(0,.70fr) minmax(0,1.42fr) minmax(0,1.24fr) minmax(39px,.85fr) minmax(89px,1.85fr)!important;}#searchSection #filterChips #pageJumpSelect{width:100%!important;padding:0 1px!important;font-size:9.5px!important;}body .data-section .row-actions{right:7px!important;}body .data-section .row-actions .row-act-btn{width:21px!important;height:21px!important;min-width:21px!important;min-height:21px!important;}body .data-section .col-desc.has-actions,body.kok-compact .data-section .col-desc.has-actions{padding-right:81px!important;}}

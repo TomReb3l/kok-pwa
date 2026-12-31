@@ -161,3 +161,43 @@
     }
   }
 })();
+
+// v3 live search feedback: existing input->worker search already filters as you
+// type; add visible count + scroll to first result (focus/keyboard untouched).
+(function(){
+  var inp=document.getElementById('searchInput'),info=document.getElementById('resultsInfo');
+  if(!inp||!info)return;
+  var pill=document.createElement('div');pill.id='kokLiveCount';pill.setAttribute('aria-live','polite');
+  document.body.appendChild(pill);
+  var timer=null,lastScrolled='';
+  function update(){
+    var q=inp.value.trim();
+    if(!q||document.activeElement!==inp){pill.classList.remove('kok-show');return}
+    var txt=(info.textContent||'').trim();
+    if(txt){pill.textContent=txt;pill.classList.add('kok-show')}
+  }
+  function scrollFirst(){
+    var q=inp.value.trim();
+    if(!q||q===lastScrolled||inp.dataset.kokAppliedQuery!==q)return;
+    var blocks=document.querySelectorAll('.data-section.active-section .searchable-block:not(.hidden)');
+    for(var i=0;i<blocks.length;i++){
+      if(!blocks[i].querySelector('.entry-row:not(.hidden)'))continue;
+      var head=document.getElementById('searchSection');
+      var hb=head?head.getBoundingClientRect().bottom:0;
+      var r=blocks[i].getBoundingClientRect();
+      if(r.top<hb+4||r.top>window.innerHeight*0.75){
+        window.scrollTo({top:Math.max(0,window.scrollY+r.top-hb-8),behavior:'instant'});
+      }
+      lastScrolled=q;return;
+    }
+  }
+  inp.addEventListener('input',function(){
+    if(!inp.value.trim())lastScrolled='';
+    update();
+    clearTimeout(timer);
+    timer=setTimeout(function(){update();scrollFirst()},320);
+  });
+  inp.addEventListener('focus',update);
+  inp.addEventListener('blur',function(){setTimeout(update,150)});
+  new MutationObserver(update).observe(info,{childList:true,characterData:true,subtree:true});
+})();

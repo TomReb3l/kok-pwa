@@ -1,1 +1,0 @@
-document.documentElement.classList.add('kok-booting','building158');

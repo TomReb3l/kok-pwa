@@ -1,8 +1,0 @@
-
-html body #searchSection button.alpha-btn[data-letter="Σ"]{text-transform:none!important;letter-spacing:-.3px!important;padding-inline:0!important;min-width:0!important;flex-grow:1.32}
-html body #cat1Section .col-desc .road133{display:flex;gap:9px;align-items:center;max-width:100%;margin:1px 0}
-html body #cat1Section .col-desc .road133>img{width:clamp(54px,16vw,72px)!important;height:clamp(54px,16vw,72px)!important;object-fit:contain!important;flex:0 0 auto;margin:0!important;float:none!important;background:white;border-radius:4px}
-html body #cat1Section .road133 .text133{flex:1;min-width:0;line-height:1.35;overflow-wrap:anywhere}
-html body #cat1Section .road133 .text133>strong{white-space:nowrap}
-html body #cat3Section#cat3Section .sign-card[data-sign-code^="Π-134"] .symbols120{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:100%;width:100%!important;max-width:100%!important;min-width:0!important;gap:4px;padding:2px;box-sizing:border-box}
-html body #cat3Section#cat3Section .sign-card[data-sign-code^="Π-134"] .symbols120>img{display:block;width:100%!important;max-width:100%!important;min-width:0!important;height:100%!important;min-height:0!important;max-height:100%!important;object-fit:contain!important;position:static!important;margin:0!important}

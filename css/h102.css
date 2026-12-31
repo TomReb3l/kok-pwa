@@ -1,6 +1,0 @@
-
-@media(max-width:600px){
- html body #cat1Section#cat1Section .col-desc.illus147>.art147.inset150{width:clamp(120px,34vw,150px)!important}
- html body #cat1Section#cat1Section .col-desc.illus147>.art147.inset150>img.photo147{width:calc(100% - 25px)!important;margin-right:25px!important}
- html body #cat1Section#cat1Section .art147.inset150 .kok-pen-visuals69{padding-right:23px!important;box-sizing:border-box!important}
-}

@@ -1,1 +1,0 @@
-document.documentElement.classList.add('kok-booting');try{if(localStorage.getItem('kok-dark-v25')==='1')document.documentElement.classList.add('kok-dark80')}catch{}

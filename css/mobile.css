@@ -113,3 +113,41 @@
   padding:0!important;background:transparent!important;font-size:24px!important;line-height:1}
 .kok-offline-chip{white-space:nowrap}
 @media (max-width:720px){.kok-offline-chip{flex:0 0 auto!important}}
+
+/* ---- v3: iOS safe-area (Dynamic Island / status bar / home indicator) ---- */
+:root{--kok-sat:env(safe-area-inset-top,0px);--kok-sab:env(safe-area-inset-bottom,0px);
+  --kok-sal:env(safe-area-inset-left,0px);--kok-sar:env(safe-area-inset-right,0px)}
+@media (max-width:720px){
+  /* sticky header: opaque bg fills safe area, search row below status bar */
+  html body #searchSection{top:0!important;
+    padding:calc(var(--kok-sat) + 6px) calc(var(--kok-sar) + 8px) 6px calc(var(--kok-sal) + 8px)!important;
+    background:#eef3f8!important}
+  html body.dark-mode #searchSection{background:#0b1120!important}
+  body{padding-bottom:calc(84px + var(--kok-sab))!important}
+  /* anchors/results land below sticky header incl. safe area */
+  .page-indicator,.entry-row,.searchable-block{scroll-margin-top:calc(var(--kok-sat) + 122px)}
+  /* dialogs/panels clear of status bar + home indicator */
+  #kokToolsDialog,#kokNotesDialog,#kokPageDialog75,#law106{
+    margin:calc(var(--kok-sat) + 8px) auto calc(var(--kok-sab) + 8px)!important;
+    max-height:calc(100dvh - var(--kok-sat) - var(--kok-sab) - 16px)!important}
+  html body #panel107.hub111[open]{inset:var(--kok-sat) 0 0!important}
+  #panel107{padding-top:var(--kok-sat)!important;padding-bottom:var(--kok-sab)!important}
+  .history-panel{max-height:calc(100dvh - var(--kok-sat) - var(--kok-sab) - 140px)!important}
+  /* fixed bottom elements above home indicator */
+  #kokBackBtn{bottom:calc(18px + var(--kok-sab))!important}
+  #floatingTopBtn{bottom:calc(76px + var(--kok-sab))!important}
+  #kokMobileResults:not([hidden]){bottom:calc(65px + var(--kok-sab))!important;
+    right:calc(16px + var(--kok-sar))!important;z-index:2147483001!important}
+  #kokOfflineBar{padding:6px calc(var(--kok-sar) + 10px) calc(6px + var(--kok-sab)) calc(var(--kok-sal) + 10px)!important}
+  #kokOfflineBar.kok-offline-done{bottom:calc(10px + var(--kok-sab))!important;
+    right:calc(10px + var(--kok-sar))!important;padding:8px 14px!important}
+  #kokOfflineBar.kok-offline-done.kok-offline-expanded{
+    padding:8px calc(var(--kok-sar) + 12px) calc(8px + var(--kok-sab)) calc(var(--kok-sal) + 12px)!important}
+  #kokSplash{padding:var(--kok-sat) var(--kok-sar) var(--kok-sab) var(--kok-sal)}
+  #kokSplashNote{bottom:calc(12px + var(--kok-sab))!important}
+  /* live-search result count pill (while typing) */
+  #kokLiveCount{position:fixed;left:calc(10px + var(--kok-sal));bottom:calc(118px + var(--kok-sab));
+    z-index:2147483001;background:#0f766e;color:#fff;font:600 13px system-ui,-apple-system,sans-serif;
+    padding:8px 12px;border-radius:999px;box-shadow:0 4px 14px rgba(15,23,42,.35);display:none}
+  #kokLiveCount.kok-show{display:block}
+}
