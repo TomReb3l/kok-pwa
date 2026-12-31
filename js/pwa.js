@@ -87,3 +87,77 @@
     }).catch(function(){btn.disabled=false;st.textContent='✗ Αδυναμία λήψης manifest.'});
   });
 })();
+
+// Mobile UX v2: compact header toggles + offline pill (≤720px behaviour via CSS)
+(function(){
+  var cats=document.querySelector('.categories-bar');
+  if(cats&&!document.getElementById('kokToolsToggle')){
+    function mk(id,label,cls){
+      var b=document.createElement('button');b.type='button';b.id=id;b.className='kok-mtoggle';
+      b.textContent=label;b.setAttribute('aria-expanded','false');
+      b.addEventListener('click',function(){
+        var open=document.body.classList.toggle(cls);
+        b.setAttribute('aria-expanded',open?'true':'false');
+      });
+      return b;
+    }
+    cats.insertBefore(mk('kokAlphaToggle','Α-Ω','kok-alpha-open'),cats.firstChild);
+    cats.insertBefore(mk('kokToolsToggle','☰ Εργαλεία','kok-tools-open'),cats.firstChild);
+  }
+  // History button: into tools row on phones (search row was clipping), back on desktop
+  var hist=document.getElementById('historyBtn'),chips=document.getElementById('filterChips'),
+      tools=document.querySelector('.search-tools');
+  if(hist&&chips&&tools){
+    var mq=window.matchMedia('(max-width:720px)');
+    function place(){ if(mq.matches){ if(hist.parentNode!==chips)chips.appendChild(hist); }
+                      else if(hist.parentNode!==tools)tools.appendChild(hist); }
+    place(); if(mq.addEventListener)mq.addEventListener('change',place);
+  }
+  // Offline panel: auto-hide when complete, close anytime, remembered, reopen chip
+  var bar=document.getElementById('kokOfflineBar'),st=document.getElementById('kokOfflineStatus');
+  if(bar&&st){
+    var KEY='kokOfflineDismissed',timer=null,complete=false;
+    var close=document.createElement('button');close.type='button';close.id='kokOfflineClose';
+    close.textContent='×';close.setAttribute('aria-label','Κλείσιμο offline μπάρας');
+    bar.appendChild(close);
+    var chip=document.createElement('button');chip.type='button';chip.id='kokOfflineChip';
+    chip.className='kok-mtoggle kok-offline-chip';chip.textContent='Offline';
+    chip.title='Κατάσταση offline αντιγράφου';
+    var cats2=document.querySelector('.categories-bar');
+    if(cats2)cats2.appendChild(chip);
+    function dismissed(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+    function show(){bar.classList.remove('kok-offline-gone')}
+    function hide(remember){bar.classList.add('kok-offline-gone');
+      if(remember){try{localStorage.setItem(KEY,'1')}catch(e){}}}
+    function sync(){
+      complete=/^✓ Πλήρες/.test(st.textContent);
+      bar.classList.toggle('kok-offline-done',complete);
+      chip.textContent=complete?'✓ Offline':'Offline';
+      if(complete){
+        if(dismissed()){hide(false);return}
+        if(!timer&&!bar.classList.contains('kok-offline-gone'))
+          timer=setTimeout(function(){hide(true)},4000);
+      }
+    }
+    new MutationObserver(sync).observe(st,{childList:true,characterData:true,subtree:true});
+    if(dismissed())hide(false);
+    sync();
+    close.addEventListener('click',function(e){e.stopPropagation();hide(true)});
+    chip.addEventListener('click',function(){
+      try{localStorage.removeItem(KEY)}catch(e){}
+      show();bar.classList.add('kok-offline-expanded');
+      if(timer){clearTimeout(timer);timer=null}
+      if(complete)timer=setTimeout(function(){hide(true)},6000);
+    });
+    bar.addEventListener('click',function(e){
+      if(bar.classList.contains('kok-offline-done')&&e.target.tagName!=='BUTTON')
+        bar.classList.toggle('kok-offline-expanded');
+    });
+    // never cover search while typing (iOS keyboard)
+    var inp=document.getElementById('searchInput');
+    if(inp){
+      inp.addEventListener('focus',function(){bar.classList.add('kok-kb-hide')});
+      inp.addEventListener('blur',function(){bar.classList.remove('kok-kb-hide')});
+    }
+  }
+})();
